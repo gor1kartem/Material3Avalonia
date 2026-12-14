@@ -37,6 +37,21 @@
         <Border Padding="20" HorizontalAlignment="Stretch">
             <StackPanel Orientation="Vertical" Spacing="10">
                 <ButtonSpinner>fadsdsfasdf</ButtonSpinner>
+                <TextBox PlaceholderText="Filled"></TextBox>
+                <TextBox PlaceholderText="Filled with floating label" UseFloatingPlaceholder="True"></TextBox>
+                <TextBox PlaceholderText="Outlined" Theme="{StaticResource OutlinedTextBox}"></TextBox>
+                <TextBox PlaceholderText="Outlined with floating label" Theme="{StaticResource OutlinedTextBox}" UseFloatingPlaceholder="True"></TextBox>
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <TextBox Width="220" PlaceholderText="Dense filled" Theme="{StaticResource DenseFilledTextBox}"></TextBox>
+                    <TextBox Width="220" PlaceholderText="Dense outlined" Theme="{StaticResource DenseOutlinedTextBox}"></TextBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <TextBox Width="220" PasswordChar="*" Classes="revealPasswordButton" PlaceholderText="Password"></TextBox>
+                    <TextBox Width="220" Classes="clearButton" PlaceholderText="Clear button"></TextBox>
+                </StackPanel>
+                <TextBox x:Name="ErrorTextBox" PlaceholderText="Error"></TextBox>
+                <TextBox PlaceholderText="Disabled" IsEnabled="False"></TextBox>
+                <TextBox AcceptsReturn="True" Height="96" TextWrapping="Wrap" PlaceholderText="Multiline"></TextBox>
                 <StackPanel Spacing="2" Orientation="Horizontal">
                     <Button Content="Button"></Button>
                     <Button Content="Button" Theme="{StaticResource ElevatedButton}"></Button>

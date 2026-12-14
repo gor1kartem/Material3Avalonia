@@ -25,6 +25,7 @@
                 <MergeResourceInclude Source="Controls/TabControl.axaml"></MergeResourceInclude>
                 <MergeResourceInclude Source="Controls/TabItem.axaml"></MergeResourceInclude>
                 <MergeResourceInclude Source="Controls/ProgressBar.axaml"></MergeResourceInclude>
+                <MergeResourceInclude Source="Controls/TextBox.axaml"></MergeResourceInclude>
                 <MergeResourceInclude Source="CustomControls/Settings/SettingsItem.axaml"></MergeResourceInclude>
                 <MergeResourceInclude Source="CustomControls/CircularProgress.axaml"></MergeResourceInclude>
                 <MergeResourceInclude Source="CustomControls/MaterialExpander.axaml"></MergeResourceInclude>
