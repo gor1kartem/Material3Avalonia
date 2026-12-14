@@ -3,7 +3,7 @@
                     x:ClassModifier="internal">
     <ControlTheme x:Key="{x:Type Window}" TargetType="Window">
         <Setter Property="Background" Value="{DynamicResource Surface}"/>
-        <Setter Property="TransparencyBackgroundFallback" Value="{DynamicResource SystemControlBackgroundAltHighBrush}" />
+        <Setter Property="TransparencyBackgroundFallback" Value="{DynamicResource Surface}" />
         <!-- <Setter Property="TopLevel.SystemBarColor" Value="Red"/> -->
         <Setter Property="Foreground" Value="{DynamicResource OnSurface}"/>
         <Setter Property="FontSize" Value="14"/>

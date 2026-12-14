@@ -1,6 +1,141 @@
 ﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <ControlTheme x:Key="{x:Type TextBox}" TargetType="TextBox">
-        <Setter Property="Background" Value="Red"></Setter>
-    </ControlTheme>
+  <Design.PreviewWith>
+    <Border Padding="20">
+      <StackPanel Spacing="12">
+        <TextBox PlaceholderText="Placeholder" />
+        <TextBox Text="Hello world" />
+        <TextBox Text="Disabled" IsEnabled="False" />
+        <TextBox Text="Multiline&#10;second line" AcceptsReturn="True" Height="80" TextWrapping="Wrap" />
+      </StackPanel>
+    </Border>
+  </Design.PreviewWith>
+
+  <!-- ============ MD3 tokens: filled text field ============ -->
+  <SolidColorBrush x:Key="TextBoxDisabledForeground" Color="{DynamicResource OnSurface}" Opacity="0.38" />
+  <SolidColorBrush x:Key="TextBoxErrorBrush" Color="{DynamicResource Error}" />
+
+  <ControlTheme x:Key="{x:Type TextBox}" TargetType="TextBox">
+    <Setter Property="Background" Value="{DynamicResource SurfaceContainerHighest}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnSurface}" />
+    <Setter Property="CaretBrush" Value="{DynamicResource Primary}" />
+    <Setter Property="SelectionBrush" Value="{DynamicResource Primary}" />
+    <Setter Property="SelectionForegroundBrush" Value="{DynamicResource OnPrimary}" />
+    <Setter Property="PlaceholderForeground" Value="{DynamicResource OnSurfaceVariant}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="MinHeight" Value="40" />
+    <Setter Property="Padding" Value="16,8,16,8" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="ScrollViewer.IsScrollChainingEnabled" Value="True" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid Cursor="IBeam">
+          <Border Name="PART_Border"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}" />
+          <Border Name="PART_StateLayer"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  Background="{DynamicResource OnSurface}"
+                  Opacity="0" />
+          <DataValidationErrors>
+            <Grid ColumnDefinitions="Auto,*,Auto"
+                  Margin="{TemplateBinding Padding}"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+              <ContentPresenter Grid.Column="0" Content="{TemplateBinding InnerLeftContent}" />
+              <ScrollViewer Name="PART_ScrollViewer"
+                            Grid.Column="1"
+                            AllowAutoHide="{TemplateBinding (ScrollViewer.AllowAutoHide)}"
+                            BringIntoViewOnFocusChange="{TemplateBinding (ScrollViewer.BringIntoViewOnFocusChange)}"
+                            HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                            IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}"
+                            VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+                <Panel>
+                  <TextBlock Name="placeholder"
+                             Foreground="{TemplateBinding PlaceholderForeground}"
+                             HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                             IsHitTestVisible="False"
+                             Text="{TemplateBinding PlaceholderText}"
+                             TextAlignment="{TemplateBinding TextAlignment}"
+                             TextWrapping="{TemplateBinding TextWrapping}">
+                    <TextBlock.IsVisible>
+                      <MultiBinding Converter="{x:Static BoolConverters.And}">
+                        <Binding ElementName="PART_TextPresenter" Path="PreeditText" Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+                        <Binding RelativeSource="{RelativeSource TemplatedParent}" Path="Text" Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+                      </MultiBinding>
+                    </TextBlock.IsVisible>
+                  </TextBlock>
+                  <TextPresenter Name="PART_TextPresenter"
+                                 CaretBlinkInterval="{TemplateBinding CaretBlinkInterval}"
+                                 CaretBrush="{TemplateBinding CaretBrush}"
+                                 CaretIndex="{TemplateBinding CaretIndex}"
+                                 LineHeight="{TemplateBinding LineHeight}"
+                                 LetterSpacing="{TemplateBinding LetterSpacing}"
+                                 PasswordChar="{TemplateBinding PasswordChar}"
+                                 RevealPassword="{TemplateBinding RevealPassword}"
+                                 SelectionBrush="{TemplateBinding SelectionBrush}"
+                                 SelectionEnd="{TemplateBinding SelectionEnd}"
+                                 SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                                 SelectionStart="{TemplateBinding SelectionStart}"
+                                 Text="{TemplateBinding Text, Mode=TwoWay}"
+                                 TextAlignment="{TemplateBinding TextAlignment}"
+                                 TextWrapping="{TemplateBinding TextWrapping}" />
+                </Panel>
+                <ScrollViewer.Styles>
+                  <Style Selector="ScrollContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Cursor" Value="IBeam" />
+                  </Style>
+                </ScrollViewer.Styles>
+              </ScrollViewer>
+              <ContentPresenter Grid.Column="2" Content="{TemplateBinding InnerRightContent}" />
+            </Grid>
+          </DataValidationErrors>
+          <!-- MD3 active indicator: 2dp accent line at the bottom while focused -->
+          <Border Name="PART_FocusIndicator"
+                  VerticalAlignment="Bottom"
+                  Height="2"
+                  CornerRadius="0,0,4,4"
+                  Background="{DynamicResource Primary}"
+                  IsHitTestVisible="False"
+                  Opacity="0">
+            <Border.Transitions>
+              <Transitions>
+                <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+              </Transitions>
+            </Border.Transitions>
+          </Border>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover /template/ Border#PART_StateLayer">
+      <Setter Property="Opacity" Value="{StaticResource StateLayerHoverOpacity}" />
+    </Style>
+    <Style Selector="^:focus /template/ Border#PART_StateLayer">
+      <Setter Property="Opacity" Value="{StaticResource StateLayerFocusOpacity}" />
+    </Style>
+    <Style Selector="^:focus /template/ Border#PART_FocusIndicator">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="^:error /template/ Border#PART_FocusIndicator">
+      <Setter Property="Background" Value="{StaticResource TextBoxErrorBrush}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{StaticResource TextBoxDisabledForeground}" />
+    </Style>
+    <Style Selector="^:disabled /template/ Border#PART_Border">
+      <Setter Property="Opacity" Value="0.38" />
+    </Style>
+    <Style Selector="^:disabled /template/ TextBlock#placeholder">
+      <Setter Property="Opacity" Value="0.38" />
+    </Style>
+    <Style Selector="^:disabled /template/ Border#PART_FocusIndicator">
+      <Setter Property="Opacity" Value="0" />
+    </Style>
+  </ControlTheme>
 </ResourceDictionary>

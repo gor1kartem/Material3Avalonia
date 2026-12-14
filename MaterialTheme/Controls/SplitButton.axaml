@@ -5,7 +5,7 @@
         <StackPanel Height="500">
             <SplitButton Content="Content" Width="500">
                 <SplitButton.Flyout>
-                    <MenuFlyout Placement="BottomEdgeAlignedRight ">
+                    <MenuFlyout Placement="BottomEdgeAlignedRight">
                         <MenuItem Header="Item 1">
                             <MenuItem Header="Subitem 1" />
                             <MenuItem Header="Subitem 2" />
@@ -20,7 +20,7 @@
         </StackPanel>
     </Design.PreviewWith>
     <ControlTheme TargetType="SplitButton" x:Key="{x:Type SplitButton}">
-        <Setter Property="HorizontalContentAlignment" Value="Center" ></Setter>
+        <Setter Property="HorizontalContentAlignment" Value="Center"></Setter>
         <Style Selector="^ /template/ Button.SplitButtonComponent">
             <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
                 <Setter Property="RecognizesAccessKey" Value="True"></Setter>
@@ -35,7 +35,10 @@
                         <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.150"
                                                        Easing="CubicEaseOut">
                         </TransformOperationsTransition>
-                        <CornerRadiusTransition Property="CornerRadius" Easing="{StaticResource StandardFastSpacialEasing}" Duration="0:0:0.350"></CornerRadiusTransition>
+                        <CornerRadiusTransition Property="CornerRadius"
+                                                Easing="{StaticResource StandardFastSpacialEasing}"
+                                                Duration="0:0:0.350">
+                        </CornerRadiusTransition>
                     </Transitions>
                 </Setter.Value>
             </Setter>
@@ -57,15 +60,16 @@
             <ControlTemplate>
                 <Border CornerRadius="{TemplateBinding CornerRadius}" ClipToBounds="{TemplateBinding ClipToBounds}">
                     <DockPanel HorizontalSpacing="2">
-                            <Button x:Name="PART_SecondaryButton" Classes="SplitButtonComponent" DockPanel.Dock="Right">
-                                    <Path x:Name="ArrowIcon" Data="{StaticResource ArrowDropDownGeometry}" 
-                                          Fill="{DynamicResource OnPrimary}" Width="12" Stretch="Uniform"></Path>
-                            </Button>
+                        <Button x:Name="PART_SecondaryButton" Classes="SplitButtonComponent" DockPanel.Dock="Right">
+                            <Path x:Name="ArrowIcon" Data="{StaticResource ArrowDropDownGeometry}"
+                                  Fill="{DynamicResource OnPrimary}" Width="12" Stretch="Uniform">
+                            </Path>
+                        </Button>
 
                         <Button x:Name="PART_PrimaryButton"
                                 Foreground="{TemplateBinding Foreground}"
                                 Background="{TemplateBinding Background}"
-                                BorderThickness="{TemplateBinding BorderThickness, Converter={StaticResource PrimaryButtonBorderMultiplier}}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 Content="{TemplateBinding Content}"
                                 ContentTemplate="{TemplateBinding ContentTemplate}"
@@ -90,7 +94,8 @@
                                                    Easing="CubicEaseOut">
                     </TransformOperationsTransition>
                     <ThicknessTransition Property="Margin" Duration="0:0:0.150"
-                                         Easing="CubicEaseOut"></ThicknessTransition>
+                                         Easing="CubicEaseOut">
+                    </ThicknessTransition>
                 </Transitions>
             </Setter>
             <Setter Property="Margin" Value="0, 1, 0,0"></Setter>

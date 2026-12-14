@@ -63,7 +63,7 @@
                     <Grid HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}" x:Name="RootGrid" Margin="{TemplateBinding Padding}">
                         <ContentPresenter x:Name="PART_ContentPresenter"
-                                          FontWeight="SemiBold"
+                                          FontWeight="Medium"
                                           Content="{TemplateBinding Header}"
                                           ContentTemplate="{TemplateBinding HeaderTemplate}"
                                           VerticalContentAlignment="Center"

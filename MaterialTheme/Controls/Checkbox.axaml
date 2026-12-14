@@ -23,6 +23,8 @@
   <CornerRadius x:Key="CheckBoxContainerCornerRadius">2</CornerRadius>
   <Thickness x:Key="CheckBoxBorderThemeThickness">2</Thickness>
   <x:Double x:Key="CheckBoxMinHeight">48</x:Double>
+  <!-- Gap between the touch-target grid and the label -->
+  <Thickness x:Key="CheckBoxPadding">4,0,0,0</Thickness>
 
   <!-- Glyphs: MaterialSymbols codepoints -->
   <StreamGeometry x:Key="CheckBoxGlyphChecked">

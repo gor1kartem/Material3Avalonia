@@ -28,6 +28,8 @@
 
    <converters:StringFormatConverter x:Key="StringFormatConverter" />
 
+   <Thickness x:Key="ProgressBarBorderThemeThickness">0</Thickness>
+
    <ControlTheme BasedOn="{StaticResource ProgressBarBase}" TargetType="ProgressBar" x:Key="{x:Type ProgressBar}"></ControlTheme>
 <ControlTheme TargetType="ProgressBar" x:Key="ProgressBarBase">
        <ControlTheme.Resources>
@@ -36,7 +38,7 @@
        <Setter Property="Foreground" Value="{DynamicResource Primary}" />
        <Setter Property="Background" Value="{DynamicResource SecondaryContainer}" />
        <Setter Property="BorderThickness" Value="{DynamicResource ProgressBarBorderThemeThickness}" />
-       <Setter Property="BorderBrush" Value="{DynamicResource SystemControlHighlightTransparentBrush}" />
+       <Setter Property="BorderBrush" Value="{DynamicResource OutlineVariant}" />
        <Setter Property="CornerRadius" Value="999"></Setter>
        <Setter Property="HorizontalAlignment" Value="Stretch"></Setter>
        <Setter Property="Template">
@@ -85,7 +87,7 @@
                                                HorizontalAlignment="Center"
                                                VerticalAlignment="Center"
                                                IsVisible="{TemplateBinding ShowProgressText}">
-                           <TextBlock Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}">
+                           <TextBlock Foreground="{DynamicResource OnSurfaceVariant}">
                                <TextBlock.Text>
                                    <MultiBinding Converter="{StaticResource StringFormatConverter}">
                                        <TemplateBinding Property="ProgressTextFormat" />

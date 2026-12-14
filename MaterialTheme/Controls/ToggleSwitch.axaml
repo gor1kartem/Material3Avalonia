@@ -10,6 +10,8 @@
   </StackPanel>
 </Design.PreviewWith>
   <Thickness x:Key="ToggleSwitchTopHeaderMargin">0,0,0,6</Thickness>
+  <!-- MD3 disabled content: OnSurface at 38% opacity -->
+  <SolidColorBrush x:Key="ToggleSwitchDisabledForeground" Color="{DynamicResource OnSurface}" Opacity="0.38" />
   <GridLength x:Key="ToggleSwitchPreContentMargin">0</GridLength>   <!-- Adjusted for closer content -->
   <GridLength x:Key="ToggleSwitchPostContentMargin">0</GridLength>  <!-- Adjusted for closer content -->
   <x:Double x:Key="ToggleSwitchThemeMinWidth">40</x:Double>       <!-- Set MinWidth based on track size -->
@@ -19,7 +21,7 @@
   <!-- ToggleSwitch Control Theme -->
   <ControlTheme x:Key="{x:Type ToggleSwitch}" TargetType="ToggleSwitch">
     <!-- Default Properties -->
-    <Setter Property="Foreground" Value="#212121" /> <!-- Default Text Color -->
+    <Setter Property="Foreground" Value="{DynamicResource OnSurface}" />
     <Setter Property="HorizontalAlignment" Value="Left" />
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="HorizontalContentAlignment" Value="Left" />
@@ -146,7 +148,7 @@
 
     <!-- Disabled State -->
     <Style Selector="^:disabled">
-      <Setter Property="Foreground" Value="#A0A0A0" /> <!-- Disabled Text Color -->
+      <Setter Property="Foreground" Value="{DynamicResource ToggleSwitchDisabledForeground}" />
     </Style>
     <Style Selector="^:disabled /template/ Border#OuterBorder">
       <Setter Property="BorderBrush" Value="{DynamicResource OnSurface}" /> <!-- Light Gray Border -->
@@ -158,7 +160,7 @@
       <Setter Property="Opacity" Value="0.38"></Setter><!-- Light Gray Knob -->
     </Style>
     <Style Selector="^:disabled /template/ ContentPresenter">
-        <Setter Property="Foreground" Value="#A0A0A0" />
+        <Setter Property="Foreground" Value="{DynamicResource ToggleSwitchDisabledForeground}" />
     </Style>
 
     <!-- Checked State (On) -->

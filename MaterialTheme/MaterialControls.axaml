@@ -20,6 +20,7 @@
                 <MergeResourceInclude Source="Controls/ContentPage.axaml"></MergeResourceInclude>
                 <MergeResourceInclude Source="Controls/SplitButton.axaml"></MergeResourceInclude>
                 <MergeResourceInclude Source="Controls/Checkbox.axaml"></MergeResourceInclude>
+                <MergeResourceInclude Source="Controls/TextBox.axaml"></MergeResourceInclude>
                 <MergeResourceInclude Source="Controls/Window.axaml"></MergeResourceInclude>
                 <MergeResourceInclude Source="Controls/NavigationPage.axaml"></MergeResourceInclude>
                 <MergeResourceInclude Source="Controls/TabControl.axaml"></MergeResourceInclude>

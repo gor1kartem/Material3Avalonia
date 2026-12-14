@@ -34,6 +34,7 @@
     </ContentPage.Styles>
     <StackPanel>
         <Label Content="sfddfs"></Label>
+        <Calendar></Calendar>
         <Border Padding="20" HorizontalAlignment="Stretch">
             <StackPanel Orientation="Vertical" Spacing="10">
                 <ButtonSpinner>fadsdsfasdf</ButtonSpinner>
@@ -45,6 +46,7 @@
                     <Button Content="Text Button" Theme="{StaticResource TextButton}"></Button>
                 </StackPanel>
                 <Slider></Slider>
+                <TextBox PlaceholderText="Text field"></TextBox>
                 <ProgressBar Minimum="0" Maximum="10" Value="3"></ProgressBar>
                 <StackPanel Orientation="Horizontal" Spacing="30">
                     <ToggleSwitch></ToggleSwitch>
@@ -76,6 +78,36 @@
                 <x:String>item</x:String>
             </ListBox.Items>
         </ListBox>
+        <TabControl>
+            <TabItem Header="Arch">
+                <Border Background="AntiqueWhite" Height="100">
+                    <TextBlock Text="Content" Foreground="Black" FontSize="20"/>
+                </Border>
+            </TabItem>        <TabItem Header="Arfasdfdsach">
+                <Border Background="AntiqueWhite" Height="100">
+                    <TextBlock Text="Content" Foreground="Black" FontSize="20"/>
+                </Border>
+            </TabItem>
+            <TabItem Header="Leaf">
+                <Border Background="Green" Height="100" />
+            </TabItem>
+            <TabItem Header="Disabled" IsEnabled="False" />
+        </TabControl>
+        <TabControl ItemContainerTheme="{StaticResource SecondaryTabItem}">
+            <TabItem Header="Arch">
+                <Border Background="AntiqueWhite" Height="100">
+                    <TextBlock Text="Content" Foreground="Black" FontSize="20"/>
+                </Border>
+            </TabItem>        <TabItem Header="Arfasdfdsach">
+                <Border Background="AntiqueWhite" Height="100">
+                    <TextBlock Text="Content" Foreground="Black" FontSize="20"/>
+                </Border>
+            </TabItem>
+            <TabItem Header="Leaf">
+                <Border Background="Green" Height="100" />
+            </TabItem>
+            <TabItem Header="Disabled" IsEnabled="False" />
+        </TabControl>
     </StackPanel>
 
 

@@ -11,7 +11,6 @@
                     <Button Content="Download"></Button>
                 </material:AppBar>
             </StackPanel>
-
         </Border>
     </Design.PreviewWith>
     <ControlTheme x:Key="{x:Type material:AppBar}" TargetType="material:AppBar">
@@ -24,8 +23,7 @@
                         Height="{TemplateBinding Height}">
                     <Grid ColumnDefinitions="48, *, Auto" ColumnSpacing="4">
                         <Button IsVisible="{TemplateBinding IsBackButtonVisible}" x:Name="BackButton"
-                                FontFamily="{StaticResource MaterialSymbols}" Content="&#xE5C4;"
-                                Command="{Binding $parent[NavigationPage].PopAsync}" VerticalAlignment="Center"
+                                FontFamily="{StaticResource MaterialSymbols}" Content="&#xE5C4;" VerticalAlignment="Center"
                                 Theme="{StaticResource IconButton}" Padding="0">
                         </Button>
                         <ContentPresenter IsVisible="{TemplateBinding IsHeaderVisible}"
@@ -40,6 +38,9 @@
                 </Border>
             </ControlTemplate>
         </Setter>
+        <Style Selector="^ /template/ Button#BackButton">
+            <Setter Property="Command" Value="{Binding $parent[NavigationPage].PopAsync}"></Setter>
+        </Style>
     </ControlTheme>
     <ControlTheme x:Key="MediumAppBar" TargetType="material:AppBar">
         <Setter Property="Header"
@@ -63,7 +64,6 @@
                                 IsVisible="{TemplateBinding IsBackButtonVisible}"
                                 FontFamily="{StaticResource MaterialSymbols}"
                                 Content="&#xE5C4;"
-                                Command="{Binding $parent[NavigationPage].PopAsync}"
                                 VerticalAlignment="Center"
                                 Theme="{StaticResource IconButton}"
                                 Padding="0"
@@ -92,5 +92,8 @@
                 </Border>
             </ControlTemplate>
         </Setter>
+        <Style Selector="^ /template/ Button#BackButton">
+            <Setter Property="Command" Value="{Binding $parent[NavigationPage].PopAsync}"></Setter>
+        </Style>
     </ControlTheme>
 </ResourceDictionary>
